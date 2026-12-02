@@ -764,6 +764,67 @@ describe("dataProvider", () => {
     expect(vi.mocked(fetch).mock.calls[1]?.[0]).toContain("from=250");
   });
 
+  describe("reverse search", () => {
+    const mockUsers = () =>
+      vi.mocked(fetch).mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            users: [
+              {
+                name: "@telegram_123:provider",
+                is_guest: 0,
+                admin: 0,
+                deactivated: 0,
+                displayname: "Alice (Telegram)",
+              },
+              { name: "@signal_456:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Bob (Signal)" },
+              { name: "@other_bot:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Other Bot" },
+              { name: "@alice:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Alice" },
+              { name: "@bob:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Telegram Bridge" },
+              { name: "@carol:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Carol" },
+            ],
+            total: 6,
+          })
+        )
+      );
+
+    const search = (name: string) =>
+      dataProvider.getList("users", {
+        pagination: { page: 1, perPage: 10 },
+        sort: { field: "name", order: "ASC" },
+        filter: { name },
+      });
+
+    it("excludes users matching any of several !-prefixed terms", async () => {
+      mockUsers();
+
+      const users = await search("!telegram !Signal !other_bot");
+
+      expect(users.data.map(user => user.id)).toEqual(["@alice:provider", "@carol:provider"]);
+      expect(users.total).toEqual(2);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(vi.mocked(fetch).mock.calls[0]?.[0]).not.toContain("name=");
+    });
+
+    it("keeps a single term with spaces as one phrase", async () => {
+      mockUsers();
+
+      const users = await search("!telegram bridge");
+
+      expect(users.data.map(user => user.id)).not.toContain("@bob:provider");
+      expect(users.data.map(user => user.id)).toContain("@telegram_123:provider");
+      expect(users.total).toEqual(5);
+    });
+
+    it("excludes nothing when no term follows the !", async () => {
+      mockUsers();
+
+      const users = await search("! ");
+
+      expect(users.total).toEqual(6);
+    });
+  });
+
   it("update skips the profile PUT when the user was erased (meta.userErased)", async () => {
     const result = await dataProvider.update("users", {
       id: "@bob:hs",

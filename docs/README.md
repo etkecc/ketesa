@@ -29,7 +29,7 @@ Start with the [full configuration reference](./config.md). Guides for specific 
 | Guide | What it covers |
 |-------|----------------|
 | [User management](./user-management.md) | Login-as-user, shadow ban, rate limits, account data, server notices, MAS users and policy data |
-| [User search](./user-search.md) | Substring and reverse (`!`) search over MXID and display name |
+| [User search](./user-search.md) | Substring and reverse (`!`, one or more terms) search over MXID and display name |
 | [Bulk CSV import](./csv-import.md) | Import many users at once from a CSV file |
 | [Registration tokens](./registration-tokens.md) | Create and manage invite tokens for Synapse and MAS |
 

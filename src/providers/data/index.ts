@@ -357,7 +357,12 @@ const baseDataProvider: SynapseDataProvider = {
     }
 
     if (isReverseSearch) {
-      const excludeTerm = name.slice(1).toLowerCase();
+      // Each "!" starts a new exclusion term, so "!telegram !signal" drops users matching either.
+      const excludeTerms = name
+        .toLowerCase()
+        .split("!")
+        .map(term => term.trim())
+        .filter(Boolean);
       // MAS mode: scan Synapse v3 directly (getMASUsersAsMainResource is Synapse-first)
       const synapseBaseUrl = res.isMAS ? localStorage.getItem("base_url") || "" : String(baseUrl);
       const scanEndpoint = res.isMAS
@@ -383,7 +388,7 @@ const baseDataProvider: SynapseDataProvider = {
         query: filterUndefined(scanQuery),
         field,
         order,
-        excludeTerm,
+        excludeTerms,
       });
 
       return runVirtualScan({
@@ -404,7 +409,7 @@ const baseDataProvider: SynapseDataProvider = {
           if (params.filter.status === "locked" && !record.locked) return false;
           const localpartLower = String(getLocalpart(record.id || "")).toLowerCase();
           const displayLower = String(record.displayname || "").toLowerCase();
-          return !localpartLower.includes(excludeTerm) && !displayLower.includes(excludeTerm);
+          return !excludeTerms.some(term => localpartLower.includes(term) || displayLower.includes(term));
         },
         notifyKey: "resources.users.action.reverse_search_scan_in_progress",
         maxRequests: 100,
