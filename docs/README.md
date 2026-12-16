@@ -38,7 +38,7 @@ Start with the [full configuration reference](./config.md). Guides for specific 
 | Guide | What it covers |
 |-------|----------------|
 | [Room management](./room-management.md) | Block, purge history, delete, join users, assign admins, the members/state/extremities tabs, the message viewer, space hierarchy |
-| [Media management](./media.md) | Quarantine, protect, and delete media by file, user, or room |
+| [Media management](./media.md) | Quarantine, protect, and delete media by ID, file, user, or room |
 
 ### Moderation and federation
 

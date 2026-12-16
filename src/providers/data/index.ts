@@ -79,6 +79,9 @@ import {
   redactUserEvents,
   getRedactStatus,
   fetchEvent,
+  getMediaInfo,
+  quarantineMedia,
+  unquarantineMedia,
 } from "./synapse-actions";
 import { uploadMedia } from "../matrix";
 import { CACHED_MANY_REF, resourceMap } from "../../resourceMap";
@@ -744,6 +747,9 @@ const baseDataProvider: SynapseDataProvider = {
   purgeRemoteMedia,
   uploadMedia,
   fetchEvent,
+  getMediaInfo,
+  quarantineMedia,
+  unquarantineMedia,
   getFeatures,
   updateFeatures,
   getRateLimits,

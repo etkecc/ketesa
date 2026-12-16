@@ -689,6 +689,23 @@ export interface SynapseTranslationMessages extends TranslationMessages {
         media_count: string;
         media_length: string;
       };
+      action: {
+        media_lookup: {
+          label: string;
+          title: string;
+          fetch: string;
+          input_label: string;
+          media_origin: string;
+          status: string;
+          quarantined: string;
+          not_quarantined: string;
+          protected: string;
+          fetch_error: string;
+          invalid_id: string;
+          toggle_success: string;
+          toggle_failure: string;
+        };
+      };
     };
     forward_extremities: {
       name: string;

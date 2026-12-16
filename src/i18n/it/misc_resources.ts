@@ -139,6 +139,23 @@ const misc_resources = {
       media_count: "Numero media",
       media_length: "Lunghezza media",
     },
+    action: {
+      media_lookup: {
+        label: "Cerca media",
+        title: "Cerca media per ID",
+        fetch: "Cerca",
+        input_label: "ID media o URL mxc://",
+        media_origin: "Server di origine",
+        status: "Stato di quarantena",
+        quarantined: "In quarantena",
+        not_quarantined: "Non in quarantena",
+        protected: "Protetto dalla quarantena",
+        fetch_error: "Impossibile recuperare il media",
+        invalid_id: "Inserisci un ID media o un URL mxc://",
+        toggle_success: "Stato di quarantena del media aggiornato",
+        toggle_failure: "Impossibile aggiornare lo stato di quarantena del media",
+      },
+    },
   },
   forward_extremities: {
     name: "Forward Extremities",

@@ -68,6 +68,23 @@ export interface UserMediaStatistic {
   user_id: string;
 }
 
+export interface MediaInfo {
+  media_origin: string;
+  media_id: string;
+  media_type: string;
+  media_length: number;
+  upload_name: string | null;
+  created_ts: number;
+  last_access_ts: number | null;
+  quarantined_by: string | null;
+  safe_from_quarantine: boolean | null;
+  authenticated?: boolean;
+  user_id?: string | null;
+  filesystem_id?: string;
+  url_cache?: string | null;
+  sha256?: string;
+}
+
 export interface AdminClientConfig {
   return_soft_failed_events: boolean;
   return_policy_server_spammy_events: boolean;
@@ -86,6 +103,9 @@ export interface SynapseDataProvider extends DataProvider {
   checkUsernameAvailability: (username: string) => Promise<UsernameAvailabilityResult>;
   /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
   fetchEvent: (eventId: string) => Promise<Record<string, any>>;
+  getMediaInfo: (serverName: string, mediaId: string) => Promise<MediaInfo>;
+  quarantineMedia: (serverName: string, mediaId: string) => Promise<void>;
+  unquarantineMedia: (serverName: string, mediaId: string) => Promise<void>;
   revokeRegistrationToken: (id: string, revoke: boolean) => Promise<{ success: boolean; error?: string }>;
   blockRoom: (roomId: string, block: boolean) => Promise<{ success: boolean; error?: string; errcode?: string }>;
   getRoomBlockStatus: (

@@ -138,6 +138,23 @@ const misc_resources = {
       media_count: "メディア数",
       media_length: "メディアの大きさ",
     },
+    action: {
+      media_lookup: {
+        label: "メディアを検索",
+        title: "ID でメディアを検索",
+        fetch: "検索",
+        input_label: "メディア ID または mxc:// URL",
+        media_origin: "オリジンサーバー",
+        status: "検疫状態",
+        quarantined: "検疫済み",
+        not_quarantined: "検疫なし",
+        protected: "検疫から保護",
+        fetch_error: "メディアの取得に失敗しました",
+        invalid_id: "メディア ID または mxc:// URL を入力してください",
+        toggle_success: "メディアの検疫状態を更新しました",
+        toggle_failure: "メディアの検疫状態の更新に失敗しました",
+      },
+    },
   },
   forward_extremities: {
     name: "転送末端",

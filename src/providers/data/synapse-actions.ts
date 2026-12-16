@@ -9,6 +9,7 @@ import {
   DeleteMediaParams,
   DeleteMediaResult,
   ExperimentalFeaturesModel,
+  MediaInfo,
   RateLimitsModel,
   UsernameAvailabilityResult,
 } from "../types";
@@ -550,6 +551,36 @@ export const fetchEvent = async (eventId: string) => {
   const base_url = localStorage.getItem("base_url");
   const { json } = await jsonClient(`${base_url}/_synapse/admin/v1/fetch_event/${encodeURIComponent(eventId)}`);
   return json.event;
+};
+
+export const getMediaInfo = async (serverName: string, mediaId: string): Promise<MediaInfo> => {
+  const base_url = localStorage.getItem("base_url");
+  const { json } = await jsonClient(
+    `${base_url}/_synapse/admin/v1/media/${encodeURIComponent(serverName)}/${encodeURIComponent(mediaId)}`
+  );
+  return json.media_info as MediaInfo;
+};
+
+export const quarantineMedia = async (serverName: string, mediaId: string): Promise<void> => {
+  const base_url = localStorage.getItem("base_url");
+  await jsonClient(
+    `${base_url}/_synapse/admin/v1/media/quarantine/${encodeURIComponent(serverName)}/${encodeURIComponent(mediaId)}`,
+    {
+      method: "POST",
+      body: JSON.stringify({}),
+    }
+  );
+};
+
+export const unquarantineMedia = async (serverName: string, mediaId: string): Promise<void> => {
+  const base_url = localStorage.getItem("base_url");
+  await jsonClient(
+    `${base_url}/_synapse/admin/v1/media/unquarantine/${encodeURIComponent(serverName)}/${encodeURIComponent(mediaId)}`,
+    {
+      method: "POST",
+      body: JSON.stringify({}),
+    }
+  );
 };
 
 export const redactUserEvents = async (id: Identifier) => {

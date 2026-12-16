@@ -139,6 +139,23 @@ const misc_resources = {
       media_count: "Anzahl der Dateien",
       media_length: "Größe der Dateien",
     },
+    action: {
+      media_lookup: {
+        label: "Medien suchen",
+        title: "Medien nach ID suchen",
+        fetch: "Suchen",
+        input_label: "Medien-ID oder mxc://-URL",
+        media_origin: "Ursprungsserver",
+        status: "Quarantänestatus",
+        quarantined: "In Quarantäne",
+        not_quarantined: "Nicht in Quarantäne",
+        protected: "Vor Quarantäne geschützt",
+        fetch_error: "Medien konnten nicht abgerufen werden",
+        invalid_id: "Geben Sie eine Medien-ID oder eine mxc://-URL ein",
+        toggle_success: "Quarantänestatus der Medien aktualisiert",
+        toggle_failure: "Quarantänestatus der Medien konnte nicht aktualisiert werden",
+      },
+    },
   },
   forward_extremities: {
     name: "Vorderextremitäten",

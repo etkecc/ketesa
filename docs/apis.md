@@ -102,7 +102,7 @@ This document lists all supported APIs and their implementation status.
 | Endpoint | Method | Description | Status |
 |----------|--------|-------------|:------:|
 | `/_synapse/admin/v1/room/<room_id>/media` | GET | List all media in a room | ✅ |
-| `/_synapse/admin/v1/media/<origin>/<media_id>` | GET | Query media by ID | ⏭️ |
+| `/_synapse/admin/v1/media/<origin>/<media_id>` | GET | Query media by ID | ✅ |
 | `/_synapse/admin/v1/media/<server_name>/<media_id>` | DELETE | Delete specific local media | ✅ |
 | `/_synapse/admin/v1/media/delete` | POST | Delete local media by date or size | ✅ |
 | `/_synapse/admin/v1/media/<server_name>/delete` | POST | Delete local media by date or size (deprecated) | ⏭️ |

@@ -139,6 +139,23 @@ const misc_resources = {
       media_count: "Media count",
       media_length: "Media length",
     },
+    action: {
+      media_lookup: {
+        label: "Look Up Media",
+        title: "Look Up Media by ID",
+        fetch: "Look Up",
+        input_label: "Media ID or mxc:// URL",
+        media_origin: "Origin server",
+        status: "Quarantine state",
+        quarantined: "Quarantined",
+        not_quarantined: "Not quarantined",
+        protected: "Protected from quarantine",
+        fetch_error: "Failed to fetch media",
+        invalid_id: "Enter a media ID or an mxc:// URL",
+        toggle_success: "Media quarantine state updated",
+        toggle_failure: "Failed to update media quarantine state",
+      },
+    },
   },
   forward_extremities: {
     name: "Forward Extremities",

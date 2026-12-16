@@ -1,11 +1,14 @@
 import PermMediaIcon from "@mui/icons-material/PermMedia";
+import SearchIcon from "@mui/icons-material/Search";
 import { Box, useMediaQuery } from "@mui/material";
 import MuiList from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
 import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
+import { useState } from "react";
 import {
   BooleanField,
+  Button,
   ExportButton,
   FunctionField,
   Link,
@@ -25,13 +28,26 @@ import {
 import AvatarField from "../../components/users/fields/AvatarField";
 import { useDocTitle } from "../../components/hooks/useDocTitle";
 import { formatBytes } from "../../utils/formatBytes";
-import { DeleteMediaButton, PurgeRemoteMediaButton } from "../../components/media";
+import { DeleteMediaButton, MediaLookupDialog, PurgeRemoteMediaButton } from "../../components/media";
 import { Datagrid, EmptyState, List } from "../../components/layout";
+
+const MediaLookupButton = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button label="resources.user_media_statistics.action.media_lookup.label" onClick={() => setOpen(true)}>
+        <SearchIcon />
+      </Button>
+      <MediaLookupDialog open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+};
 
 const ListActions = () => {
   const { total } = useListContext();
   return (
     <TopToolbar>
+      <MediaLookupButton />
       <DeleteMediaButton />
       <PurgeRemoteMediaButton />
       {!!total && <ExportButton />}

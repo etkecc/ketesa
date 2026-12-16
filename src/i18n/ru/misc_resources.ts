@@ -140,6 +140,23 @@ const misc_resources = {
       media_count: "Количество файлов",
       media_length: "Размер файлов",
     },
+    action: {
+      media_lookup: {
+        label: "Найти файл",
+        title: "Поиск файла по ID",
+        fetch: "Найти",
+        input_label: "ID файла или URL mxc://",
+        media_origin: "Сервер-источник",
+        status: "Статус карантина",
+        quarantined: "В карантине",
+        not_quarantined: "Не в карантине",
+        protected: "Защищён от карантина",
+        fetch_error: "Не удалось получить файл",
+        invalid_id: "Введите ID файла или URL mxc://",
+        toggle_success: "Статус карантина файла обновлён",
+        toggle_failure: "Не удалось обновить статус карантина файла",
+      },
+    },
   },
   forward_extremities: {
     name: "Оконечности",

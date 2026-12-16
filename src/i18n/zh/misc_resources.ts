@@ -138,6 +138,23 @@ const misc_resources = {
       media_count: "媒体文件统计",
       media_length: "媒体文件长度",
     },
+    action: {
+      media_lookup: {
+        label: "查找媒体",
+        title: "按 ID 查找媒体",
+        fetch: "查找",
+        input_label: "媒体 ID 或 mxc:// URL",
+        media_origin: "来源服务器",
+        status: "隔离状态",
+        quarantined: "已隔离",
+        not_quarantined: "未隔离",
+        protected: "受保护，无法隔离",
+        fetch_error: "获取媒体失败",
+        invalid_id: "请输入媒体 ID 或 mxc:// URL",
+        toggle_success: "媒体隔离状态已更新",
+        toggle_failure: "更新媒体隔离状态失败",
+      },
+    },
   },
   forward_extremities: {
     name: "Forward Extremities",

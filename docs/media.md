@@ -12,6 +12,7 @@ None of this changes with your auth mode. Every media action calls the Synapse a
 
 - [What the operations do](#what-the-operations-do)
 - [Per-file actions](#per-file-actions)
+- [Quarantining media by ID](#quarantining-media-by-id)
 - [A user's media](#a-users-media)
 - [A room's media](#a-rooms-media)
 - [Purging the remote media cache](#purging-the-remote-media-cache)
@@ -31,6 +32,12 @@ None of this changes with your auth mode. Every media action calls the Synapse a
 Per-file actions live on each row of a Media tab, and the tab exists in two places with different reach. The user edit page (Users, open a user, **Edit**, **Media** tab) carries the full set. The room show page (Rooms, open a room, **Show**, **Media** tab) carries only a per-row **Delete**.
 
 A row has at most three controls, and which ones show depends on the file's state. One slot is the quarantine control: it reads **Quarantine**, or **Unquarantine** when the file is already quarantined, or a disabled **Protected** when the file is protected. A second slot is the protection control: **Protect**, or **Unprotect** when already protected, or a disabled **In quarantine** when the file is quarantined. **Delete** is always present and removes that one file for good.
+
+## Quarantining media by ID
+
+Open **Media** in the sidebar, then **Look Up Media** in the toolbar. The dialog accepts a bare media ID (the origin defaults to your local homeserver) or a full `mxc://<origin>/<media_id>` URL, fetches the media metadata, and shows its quarantine state together with the preview/download control from the media lists. From there, **Quarantine** puts the file in quarantine and **Unquarantine** removes it again.
+
+Protected media can't be quarantined: the **Quarantine** button is disabled and its tooltip says it is protected. Quarantining remote media only works when your server has a cached copy; if the media isn't cached, the lookup returns an error from Synapse.
 
 ## A user's media
 

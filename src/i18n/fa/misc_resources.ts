@@ -139,6 +139,23 @@ const misc_resources = {
       media_count: "شمارش رسانه ها",
       media_length: "طول رسانه",
     },
+    action: {
+      media_lookup: {
+        label: "جستجوی رسانه",
+        title: "جستجوی رسانه با شناسه",
+        fetch: "جستجو",
+        input_label: "شناسه رسانه یا نشانی mxc://",
+        media_origin: "سرور مبدأ",
+        status: "وضعیت قرنطینه",
+        quarantined: "قرنطینه شده",
+        not_quarantined: "قرنطینه نشده",
+        protected: "محافظت شده از قرنطینه",
+        fetch_error: "دریافت رسانه ناموفق بود",
+        invalid_id: "یک شناسه رسانه یا نشانی mxc:// وارد کنید",
+        toggle_success: "وضعیت قرنطینه رسانه به‌روزرسانی شد",
+        toggle_failure: "به‌روزرسانی وضعیت قرنطینه رسانه ناموفق بود",
+      },
+    },
   },
   forward_extremities: {
     name: "Forward Extremities",
