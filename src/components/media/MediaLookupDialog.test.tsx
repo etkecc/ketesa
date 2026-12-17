@@ -59,7 +59,7 @@ const renderDialog = (onClose = vi.fn()) => {
 };
 
 const submitLookup = async (value: string, user: UserEvent) => {
-  await user.type(screen.getByLabelText("Media ID or mxc:// URL"), value);
+  await user.type(screen.getByLabelText("Local media ID or full mxc:// URL"), value);
   await user.click(screen.getByRole("button", { name: "Look Up" }));
 };
 
@@ -103,7 +103,7 @@ describe("MediaLookupDialog", () => {
 
     await submitLookup("mxc://only-origin", user);
 
-    expect(await screen.findByText("Enter a media ID or an mxc:// URL")).toBeInTheDocument();
+    expect(await screen.findByText("Enter a local media ID or a full mxc:// URL")).toBeInTheDocument();
     expect(mockProvider.getMediaInfo).not.toHaveBeenCalled();
   });
 
@@ -185,7 +185,7 @@ describe("MediaLookupDialog", () => {
     const onClose = vi.fn();
     const { rerender } = renderDialog(onClose);
 
-    fireEvent.change(screen.getByLabelText("Media ID or mxc:// URL"), { target: { value: "abc123" } });
+    fireEvent.change(screen.getByLabelText("Local media ID or full mxc:// URL"), { target: { value: "abc123" } });
     fireEvent.click(screen.getByRole("button", { name: "Look Up" }));
     expect(mockProvider.getMediaInfo).toHaveBeenCalledWith("example.org", "abc123");
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
@@ -207,7 +207,7 @@ describe("MediaLookupDialog", () => {
       await deferred;
     });
 
-    expect(screen.getByLabelText("Media ID or mxc:// URL")).toHaveValue("");
+    expect(screen.getByLabelText("Local media ID or full mxc:// URL")).toHaveValue("");
     expect(screen.queryByText("Not quarantined")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Quarantine" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Unquarantine" })).not.toBeInTheDocument();
