@@ -823,6 +823,28 @@ describe("dataProvider", () => {
 
       expect(users.total).toEqual(6);
     });
+
+    it("rescans when the same page is requested again, so a revisit shows new users", async () => {
+      mockUsers();
+      const first = await search("!telegram");
+
+      vi.mocked(fetch).mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            users: [
+              { name: "@alice:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Alice" },
+              { name: "@dave:provider", is_guest: 0, admin: 0, deactivated: 0, displayname: "Dave" },
+            ],
+            total: 2,
+          })
+        )
+      );
+      const second = await search("!telegram");
+
+      expect(first.data.map(user => user.id)).not.toContain("@dave:provider");
+      expect(second.data.map(user => user.id)).toEqual(["@alice:provider", "@dave:provider"]);
+      expect(fetch).toHaveBeenCalledTimes(2);
+    });
   });
 
   it("update skips the profile PUT when the user was erased (meta.userErased)", async () => {
