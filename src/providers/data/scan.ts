@@ -11,6 +11,8 @@ export interface SystemUsersScanCacheEntry {
   backendOffset: number;
   // Filtered users accumulated so later pages can reuse prior scan work.
   filteredRecords: RaRecord[];
+  // Page ranges already returned; a repeat request for one is a refetch and restarts the scan.
+  servedPages: Set<string>;
 }
 
 export const systemUsersScanCache = new Map<string, SystemUsersScanCacheEntry>();
@@ -67,12 +69,13 @@ export async function runVirtualScan(opts: RunVirtualScanOpts): Promise<GetListR
   const nextPageThreshold = pageEnd + 1;
   const effectiveMaxRequests = maxRequests ?? Infinity;
 
+  const pageKey = `${pageStart}:${pageEnd}`;
   const cachedScan = cache.get(cacheKey);
-  const scanState: SystemUsersScanCacheEntry = cachedScan || {
-    backendExhausted: false,
-    backendOffset: 0,
-    filteredRecords: [],
-  };
+  // Revisits, refreshes and refetches after an edit ask for a served page again, so they get a fresh scan.
+  const scanState: SystemUsersScanCacheEntry =
+    cachedScan && !cachedScan.servedPages.has(pageKey)
+      ? cachedScan
+      : { backendExhausted: false, backendOffset: 0, filteredRecords: [], servedPages: new Set() };
 
   let loopRequestCount = 0;
   while (
@@ -93,6 +96,7 @@ export async function runVirtualScan(opts: RunVirtualScanOpts): Promise<GetListR
     scanState.backendExhausted = rawCount === 0 || scanState.backendOffset >= serverTotal || rawCount < backendLimit;
   }
 
+  scanState.servedPages.add(pageKey);
   cache.set(cacheKey, scanState);
 
   let pagedData: RaRecord[] = scanState.filteredRecords.slice(pageStart, pageEnd);
