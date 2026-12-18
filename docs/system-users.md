@@ -16,7 +16,7 @@ Display name and avatar stay editable, since neither touches the bridge. There's
 
 ## Filtering
 
-With `asManagedUsers` set, a System users filter appears in the user list: exclude managed users from the view, or show only them. Matching runs in the browser against the configured patterns. Results are cached while you page through the list, so a large user list stays responsive, and the list is scanned again whenever you come back to it, refresh it, or edit a user, so new and changed accounts show up.
+With `asManagedUsers` set, a System users filter appears in the user list: exclude managed users from the view, or show only them. Matching runs in the browser against the configured patterns. Results are cached while you move forward through the list, so a large user list stays responsive. Paging backward to an earlier page, coming back to the list, refreshing it, or editing a user rescans, so new and changed accounts show up.
 
 ## Configuration
 
