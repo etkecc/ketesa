@@ -11,8 +11,8 @@ export interface SystemUsersScanCacheEntry {
   backendOffset: number;
   // Filtered users accumulated so later pages can reuse prior scan work.
   filteredRecords: RaRecord[];
-  // Page ranges already returned; a repeat request for one is a refetch and restarts the scan.
-  servedPages: Set<string>;
+  // Served page ranges mapped to the raw backend offset reached when each was first returned.
+  servedPages: Map<string, number>;
 }
 
 export const systemUsersScanCache = new Map<string, SystemUsersScanCacheEntry>();
@@ -68,14 +68,19 @@ export async function runVirtualScan(opts: RunVirtualScanOpts): Promise<GetListR
     opts;
   const nextPageThreshold = pageEnd + 1;
   const effectiveMaxRequests = maxRequests ?? Infinity;
+  const backendLimit = Math.max(perPage, SYSTEM_USERS_SCAN_CHUNK_SIZE);
+  const maxFreshRaw = effectiveMaxRequests * backendLimit;
 
   const pageKey = `${pageStart}:${pageEnd}`;
   const cachedScan = cache.get(cacheKey);
-  // Revisits, refreshes and refetches after an edit ask for a served page again, so they get a fresh scan.
+  const servedOffset = cachedScan?.servedPages.get(pageKey);
+  // A fresh call can only rebuild a served page if its prior scan fit within the request budget.
+  const canRebuild = servedOffset !== undefined && servedOffset <= maxFreshRaw;
+  // Revisits, refreshes and refetches reset the scan unless a fresh pass cannot reach the page.
   const scanState: SystemUsersScanCacheEntry =
-    cachedScan && !cachedScan.servedPages.has(pageKey)
+    cachedScan && (servedOffset === undefined || !canRebuild)
       ? cachedScan
-      : { backendExhausted: false, backendOffset: 0, filteredRecords: [], servedPages: new Set() };
+      : { backendExhausted: false, backendOffset: 0, filteredRecords: [], servedPages: new Map() };
 
   let loopRequestCount = 0;
   while (
@@ -88,7 +93,6 @@ export async function runVirtualScan(opts: RunVirtualScanOpts): Promise<GetListR
       _scanNotifier?.(notifyKey);
     }
 
-    const backendLimit = Math.max(perPage, SYSTEM_USERS_SCAN_CHUNK_SIZE);
     const { rawCount, records, serverTotal } = await fetchPage(scanState.backendOffset, backendLimit);
     const filteredData = records.filter(filterFn);
     scanState.filteredRecords.push(...filteredData);
@@ -96,7 +100,11 @@ export async function runVirtualScan(opts: RunVirtualScanOpts): Promise<GetListR
     scanState.backendExhausted = rawCount === 0 || scanState.backendOffset >= serverTotal || rawCount < backendLimit;
   }
 
-  scanState.servedPages.add(pageKey);
+  const pageReached = scanState.backendExhausted || scanState.filteredRecords.length >= nextPageThreshold;
+  // Mark a page served only after the scan reached it, so a capped partial page is retried.
+  if (pageReached && !scanState.servedPages.has(pageKey)) {
+    scanState.servedPages.set(pageKey, scanState.backendOffset);
+  }
   cache.set(cacheKey, scanState);
 
   let pagedData: RaRecord[] = scanState.filteredRecords.slice(pageStart, pageEnd);
