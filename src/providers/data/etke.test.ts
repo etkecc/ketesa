@@ -134,6 +134,86 @@ describe("upsertInvoiceEmails", () => {
   });
 });
 
+describe("consents endpoints", () => {
+  const url = "https://admin.example/etke";
+  const documents = [
+    {
+      slug: "dpa",
+      name: "Example DPA",
+      version: "2027-04-11",
+      url: "https://etke.cc/legal/dpa",
+      auto_accept_at: "2027-04-20T12:00:00Z",
+      accepted: false,
+    },
+  ];
+
+  it("getConsents returns documents", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ total: 1, documents }), { status: 200 }));
+
+    const result = await etkeProviderMethods.getConsents(url, "en");
+
+    expect(result).toEqual({ total: 1, documents });
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe("https://admin.example/etke/consents");
+  });
+
+  it("getConsents maps 204 to an empty list", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    await expect(etkeProviderMethods.getConsents(url, "en")).resolves.toEqual({ total: 0, documents: [] });
+  });
+
+  it("getConsents surfaces the scheduler error", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "Consent store unavailable" }), { status: 502 })
+    );
+
+    await expect(etkeProviderMethods.getConsents(url, "en")).rejects.toThrow("Consent store unavailable");
+  });
+
+  it("getConsents falls back to the load key on an empty error body", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 500 }));
+
+    await expect(etkeProviderMethods.getConsents(url, "en")).rejects.toThrow("etkecc.legal.errors.load");
+  });
+
+  it("acceptConsent posts document and entity", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    await etkeProviderMethods.acceptConsent(url, "en", {
+      document: "dpa",
+      version: "2027-04-11",
+      entity: { name: "Example GmbH", address: "Musterstr. 1", country: "DE" },
+    });
+
+    const [requestUrl, init] = vi.mocked(fetch).mock.calls[0];
+    expect(requestUrl).toBe("https://admin.example/etke/consents");
+    expect(init?.method).toBe("POST");
+    expect(JSON.parse(init?.body as string)).toEqual({
+      document: "dpa",
+      version: "2027-04-11",
+      entity: { name: "Example GmbH", address: "Musterstr. 1", country: "DE" },
+    });
+  });
+
+  it("acceptConsent surfaces a 400 message", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "Company country is invalid" }), { status: 400 })
+    );
+
+    await expect(
+      etkeProviderMethods.acceptConsent(url, "en", { document: "dpa", version: "2027-04-11" })
+    ).rejects.toThrow("Company country is invalid");
+  });
+
+  it("acceptConsent falls back to the sign key on an empty error body", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 400 }));
+
+    await expect(
+      etkeProviderMethods.acceptConsent(url, "en", { document: "dpa", version: "2027-04-11" })
+    ).rejects.toThrow("etkecc.legal.errors.sign");
+  });
+});
+
 describe("company endpoints", () => {
   const url = "https://admin.example/etke";
   const company: CompanyDetails = {

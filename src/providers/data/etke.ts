@@ -4,6 +4,8 @@ import createLogger from "../../utils/logger";
 import type {
   CompanyDetails,
   ComponentsResponse,
+  ConsentAccept,
+  ConsentsResponse,
   InvoiceEmails,
   NotificationsStatus,
   PaymentsResponse,
@@ -485,6 +487,59 @@ export const etkeProviderMethods = {
     }
 
     throw new Error(`${response.status} ${response.statusText}`); // Handle unexpected status codes
+  },
+
+  getConsents: async (etkeAdminUrl: string, locale: string): Promise<ConsentsResponse> => {
+    let response: Response;
+    try {
+      response = await etkeClient(`${etkeAdminUrl}/consents`, locale);
+    } catch (error) {
+      log.error("getConsents request failed", { error });
+      throw new Error("etkecc.legal.errors.load", { cause: error });
+    }
+    if (response.status === 204) {
+      return { total: 0, documents: [] };
+    }
+    if (!response.ok) {
+      log.error(`getConsents: HTTP ${response.status} ${response.statusText}`);
+      let errMsg = "etkecc.legal.errors.load";
+      try {
+        const body = await response.json();
+        if (typeof body?.error === "string" && body.error.trim()) errMsg = body.error.trim();
+      } catch {
+        /* empty error body: keep the fallback key */
+      }
+      throw new Error(errMsg);
+    }
+    if (response.status === 200) {
+      return (await response.json()) as ConsentsResponse;
+    }
+    throw new Error("etkecc.legal.errors.load");
+  },
+
+  acceptConsent: async (etkeAdminUrl: string, locale: string, consent: ConsentAccept): Promise<void> => {
+    let response: Response;
+    try {
+      response = await etkeClient(`${etkeAdminUrl}/consents`, locale, {
+        method: "POST",
+        body: JSON.stringify(consent),
+      });
+    } catch (error) {
+      log.error("acceptConsent request failed", { error });
+      throw new Error("etkecc.legal.errors.sign", { cause: error });
+    }
+    if (response.ok) {
+      return;
+    }
+    log.error(`acceptConsent: HTTP ${response.status} ${response.statusText}`);
+    let errMsg = "etkecc.legal.errors.sign";
+    try {
+      const body = await response.json();
+      if (typeof body?.error === "string" && body.error.trim()) errMsg = body.error.trim();
+    } catch {
+      /* empty error body: keep the fallback key */
+    }
+    throw new Error(errMsg);
   },
 
   getInvoice: async (etkeAdminUrl: string, locale: string, transactionId: string) => {

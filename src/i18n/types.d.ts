@@ -1132,6 +1132,46 @@ export interface SynapseTranslationMessages extends TranslationMessages {
         };
       };
     };
+    legal: {
+      name: string;
+      title: string;
+      description: string;
+      loading: string;
+      load_error_title: string;
+      load_error_body: string;
+      retry: string;
+      empty: string;
+      available_title: string;
+      signed_title: string;
+      version: string;
+      auto_accept_at: string;
+      auto_accept_in: string;
+      auto_accept_off: string;
+      auto_accept_due: string;
+      refresh: string;
+      accept: string;
+      accept_title: string;
+      accept_statement_company: string;
+      accept_statement_personal: string;
+      company_title: string;
+      company_description: string;
+      company_name: string;
+      company_address: string;
+      company_country: string;
+      company_partial: string;
+      accepting: string;
+      cancel: string;
+      accepted: string;
+      signed_at: string;
+      source: string;
+      source_order: string;
+      source_admin: string;
+      source_automatic: string;
+      errors: {
+        load: string;
+        sign: string;
+      };
+    };
     components: {
       name: string;
       description: string;

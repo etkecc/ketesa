@@ -6,6 +6,8 @@ import type { MASPolicyData } from "./mas";
 import type {
   CompanyDetails,
   ComponentsResponse,
+  ConsentAccept,
+  ConsentsResponse,
   InvoiceEmails,
   PaymentsResponse,
   RecurringCommand,
@@ -240,6 +242,8 @@ export interface SynapseDataProvider extends DataProvider {
   deleteRecurringCommand: (etkeAdminUrl: string, locale: string, id: string) => Promise<{ success: boolean }>;
   getComponents: (etkeAdminUrl: string, locale: string) => Promise<ComponentsResponse>;
   getPayments: (etkeAdminUrl: string, locale: string) => Promise<PaymentsResponse>;
+  getConsents: (etkeAdminUrl: string, locale: string) => Promise<ConsentsResponse>;
+  acceptConsent: (etkeAdminUrl: string, locale: string, consent: ConsentAccept) => Promise<void>;
   getInvoice: (etkeAdminUrl: string, locale: string, transactionId: string) => Promise<void>;
   getInvoiceEmails: (etkeAdminUrl: string, locale: string) => Promise<InvoiceEmails>;
   upsertInvoiceEmails: (

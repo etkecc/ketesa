@@ -47,6 +47,7 @@ import { EtkeStatusPoller, ServerStatusStyledBadge } from "../etke.cc/ServerStat
 import { BillingStatusBadge, BillingStatusPoller } from "../etke.cc/BillingStatusBadge";
 import { isMAS } from "../../providers/data/mas";
 import { useAppContext } from "../../Context";
+import { useConsents } from "../etke.cc/hooks/useConsents";
 
 const ServerVersionItems = () => {
   const serverVersions = useServerVersions();
@@ -260,11 +261,13 @@ const ResourceMenuItems = () => {
   );
 };
 
-const AdminMenu = props => {
+export const AdminMenu = props => {
   const locale = useLocale();
   const icfg = useInstanceConfig();
   const { menu, etkeccAdmin } = useAppContext();
   const etkeRoutesEnabled = Boolean(etkeccAdmin);
+  const legalEnabled = etkeRoutesEnabled && !icfg.disabled.legal;
+  const consents = useConsents(legalEnabled);
   const [serverProcess, _setServerProcess] = useStore<ServerProcessResponse>("serverProcess", {
     command: "",
     locked_at: "",
@@ -354,6 +357,14 @@ const AdminMenu = props => {
           to="/billing"
           leftIcon={<BillingStatusBadge />}
           primaryText="etkecc.billing.name"
+        />
+      )}
+      {legalEnabled && consents.isSuccess && (consents.data?.documents.length ?? 0) > 0 && (
+        <ActiveMenuItemLink
+          key="legal"
+          to="/legal"
+          leftIcon={<GavelIcon aria-hidden />}
+          primaryText="etkecc.legal.name"
         />
       )}
       {etkeRoutesEnabled && !icfg.disabled.payments && (

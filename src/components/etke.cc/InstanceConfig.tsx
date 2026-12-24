@@ -21,6 +21,7 @@ export interface DisableFeatures {
   notifications?: boolean;
   payments?: boolean;
   registration_tokens?: boolean;
+  legal?: boolean;
 }
 
 let instanceConfig: InstanceConfig = {

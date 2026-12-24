@@ -329,6 +329,51 @@ const common: Record<string, any> = {
         },
       },
     },
+    legal: {
+      name: "Rechtliches",
+      title: "Rechtliche Dokumente",
+      description:
+        "Überprüfen Sie die rechtlichen Dokumente, die für Ihren Server gelten, und akzeptieren Sie ausstehende Versionen.",
+      loading: "Rechtliche Dokumente werden geladen...",
+      load_error_title: "Rechtliche Dokumente konnten nicht geladen werden",
+      load_error_body:
+        "Bitte versuchen Sie es erneut. Falls das Problem weiterhin besteht, kontaktieren Sie bitte den etke.cc-Support.",
+      retry: "Erneut versuchen",
+      empty: "Keine rechtlichen Dokumente vorhanden.",
+      available_title: "Verfügbare Dokumente",
+      signed_title: "Unterzeichnete Dokumente",
+      version: "Version %{version}",
+      auto_accept_at: "Automatische Akzeptanz am %{date}",
+      auto_accept_in: "in %{duration}",
+      auto_accept_off: "Automatische Akzeptanz ist deaktiviert",
+      auto_accept_due: "Warten auf automatische Akzeptanz",
+      refresh: "Aktualisieren",
+      accept: "Akzeptieren",
+      accept_title: "Rechtliches Dokument akzeptieren",
+      accept_statement_company:
+        "Ich akzeptiere das Dokument %{name} (Version %{version}) im Namen von %{entity} und bestätige, dass ich dazu berechtigt bin.",
+      accept_statement_personal:
+        "Ich akzeptiere das Dokument %{name} (Version %{version}) im eigenen Namen und bestätige, dass ich dazu berechtigt bin.",
+      company_title: "Firmendaten (optional)",
+      company_description:
+        "Füllen Sie alle Felder aus, um Ihre Firmendaten anzugeben, oder lassen Sie alle Felder leer.",
+      company_name: "Firmenname",
+      company_address: "Adresse",
+      company_country: "Land",
+      company_partial: "Geben Sie Firmenname, Adresse und Land an oder lassen Sie alle drei Felder leer.",
+      accepting: "Wird akzeptiert...",
+      cancel: "Abbrechen",
+      accepted: "Dokument akzeptiert.",
+      signed_at: "Unterzeichnet",
+      source: "Quelle",
+      source_order: "Bei der Bestellung akzeptiert",
+      source_admin: "Durch einen Administrator akzeptiert",
+      source_automatic: "Automatisch akzeptiert",
+      errors: {
+        load: "Rechtliche Dokumente konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+        sign: "Das Dokument konnte nicht akzeptiert werden. Bitte versuchen Sie es erneut.",
+      },
+    },
     status: {
       name: "Serverstatus",
       badge: {

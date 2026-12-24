@@ -72,6 +72,14 @@ See the [full Components guide](../../../docs/components.md) for details.
 
 Open it from the **Billing** sidebar item. Your etke.cc account's financial history in one place: every successful payment with its date and amount, subscriptions and one-time charges alike, and a PDF invoice you can download for any transaction. No separate billing portal, no support ticket to get an invoice.
 
+### Legal page
+
+Open it from the **Legal** sidebar item, listed directly below **Billing** when your server has legal documents to review. The page shows available documents that still need acceptance and signed documents with their signing date and acceptance source. Pending documents display their auto-accept deadline and a live countdown; when the countdown reaches zero the page refreshes the list once, and a manual **Refresh** button stays available if the row remains pending.
+
+Click **Accept** on a pending document to open the signing dialog. The dialog displays the acceptance statement and links the document name to its URL when available. The optional company details section lets you attach a company name, address, and country, selected by localized name and sent as a two-letter ISO alpha-2 code; fill in all three fields or leave all three empty. After acceptance, the dialog closes and the list refreshes.
+
+The sidebar entry stays hidden while the document list loads, when loading fails, and when no documents are returned.
+
 ### Support page
 
 | Light | Dark |
@@ -103,6 +111,7 @@ Second, what a given deployment even shows. Switch off the pages it has no use f
 | Server Status | The status icon in the sidebar |
 | Server Notifications | The notifications badge and page |
 | Billing | The Billing page and sidebar entry |
+| Legal | The Legal page and sidebar entry |
 | Support | The Contact support page and sidebar entry |
 | Federation | The Federation overview page |
 | Invite tokens | The Registration tokens page |

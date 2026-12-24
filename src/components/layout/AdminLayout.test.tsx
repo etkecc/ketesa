@@ -2,7 +2,27 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 
-import { AdminUserMenu, ActiveMenuItemLink, ActiveResourceItem } from "./AdminLayout";
+import { AdminMenu, AdminUserMenu, ActiveMenuItemLink, ActiveResourceItem } from "./AdminLayout";
+
+const mocks = vi.hoisted(() => ({
+  appContext: { menu: [] as unknown[], etkeccAdmin: "" } as { menu: unknown[]; etkeccAdmin: string },
+  instanceConfig: {
+    disabled: {
+      notifications: false,
+      monitoring: false,
+      actions: false,
+      payments: false,
+      support: false,
+      federation: false,
+      registration_tokens: false,
+      legal: false,
+    } as Record<string, boolean>,
+  },
+  consents: { isSuccess: false, data: undefined } as {
+    isSuccess: boolean;
+    data?: { documents: { slug: string }[] };
+  },
+}));
 
 // react-router-dom mock: useMatch is the only import used; matchRef.current controls whether a route is active.
 const matchRef: { current: object | null } = { current: null };
@@ -79,17 +99,7 @@ vi.mock("../../utils/config", () => ({
 
 vi.mock("../etke.cc/InstanceConfig", () => ({
   ClearInstanceConfig: vi.fn(),
-  useInstanceConfig: () => ({
-    disabled: {
-      notifications: false,
-      monitoring: false,
-      actions: false,
-      payments: false,
-      support: false,
-      federation: false,
-      registration_tokens: false,
-    },
-  }),
+  useInstanceConfig: () => mocks.instanceConfig,
 }));
 
 vi.mock("../etke.cc/ServerNotificationsBadge", () => ({
@@ -101,15 +111,21 @@ vi.mock("../etke.cc/ServerStatusBadge", () => ({
   ServerStatusStyledBadge: () => null,
 }));
 
+vi.mock("../etke.cc/BillingStatusBadge", () => ({
+  BillingStatusBadge: () => null,
+  BillingStatusPoller: () => null,
+}));
+
+vi.mock("../etke.cc/hooks/useConsents", () => ({
+  useConsents: () => mocks.consents,
+}));
+
 vi.mock("../../providers/data/mas", () => ({
   isMAS: () => false,
 }));
 
 vi.mock("../../Context", () => ({
-  useAppContext: () => ({
-    menu: [],
-    etkeccAdmin: "",
-  }),
+  useAppContext: () => mocks.appContext,
 }));
 
 describe("AdminUserMenu", () => {
@@ -162,6 +178,81 @@ describe("ActiveMenuItemLink aria-current", () => {
     render(<ActiveMenuItemLink to="/billing" primaryText="Billing" />);
     const link = screen.getByRole("link", { name: "Billing" });
     expect(link.getAttribute("aria-current")).toBeNull();
+  });
+});
+
+describe("AdminMenu Legal item", () => {
+  beforeEach(() => {
+    matchRef.current = null;
+    mocks.appContext.menu = [];
+    mocks.appContext.etkeccAdmin = "";
+    mocks.instanceConfig.disabled = {
+      notifications: false,
+      monitoring: false,
+      actions: false,
+      payments: false,
+      support: false,
+      federation: false,
+      registration_tokens: false,
+      legal: false,
+    };
+    mocks.consents.isSuccess = false;
+    mocks.consents.data = undefined;
+  });
+
+  it("shows Legal below Billing when documents exist", () => {
+    mocks.appContext.etkeccAdmin = "https://admin.example/etke";
+    mocks.consents.isSuccess = true;
+    mocks.consents.data = { documents: [{ slug: "dpa" }] };
+
+    render(<AdminMenu />);
+
+    const hrefs = screen.getAllByRole("link").map(link => link.getAttribute("href"));
+    const billingIndex = hrefs.indexOf("#/billing");
+    const legalIndex = hrefs.indexOf("#/legal");
+    const componentsIndex = hrefs.indexOf("#/components");
+
+    expect(billingIndex).toBeGreaterThanOrEqual(0);
+    expect(legalIndex).toBeGreaterThan(billingIndex);
+    expect(componentsIndex).toBeGreaterThan(legalIndex);
+  });
+
+  it("hides Legal when consent list is empty", () => {
+    mocks.appContext.etkeccAdmin = "https://admin.example/etke";
+    mocks.consents.isSuccess = true;
+    mocks.consents.data = { documents: [] };
+
+    render(<AdminMenu />);
+
+    expect(document.querySelector('a[href="#/legal"]')).toBeNull();
+  });
+
+  it("hides Legal when consent list fails or is loading", () => {
+    mocks.appContext.etkeccAdmin = "https://admin.example/etke";
+    mocks.consents.isSuccess = false;
+    mocks.consents.data = undefined;
+    const { unmount } = render(<AdminMenu />);
+    expect(document.querySelector('a[href="#/legal"]')).toBeNull();
+    unmount();
+
+    mocks.consents.isSuccess = false;
+    mocks.consents.data = { documents: [{ slug: "dpa" }] };
+    render(<AdminMenu />);
+    expect(document.querySelector('a[href="#/legal"]')).toBeNull();
+  });
+
+  it("hides Legal when etkeccAdmin is unset or legal is disabled", () => {
+    mocks.appContext.etkeccAdmin = "";
+    mocks.consents.isSuccess = true;
+    mocks.consents.data = { documents: [{ slug: "dpa" }] };
+    const { unmount } = render(<AdminMenu />);
+    expect(document.querySelector('a[href="#/legal"]')).toBeNull();
+    unmount();
+
+    mocks.appContext.etkeccAdmin = "https://admin.example/etke";
+    mocks.instanceConfig.disabled.legal = true;
+    render(<AdminMenu />);
+    expect(document.querySelector('a[href="#/legal"]')).toBeNull();
   });
 });
 

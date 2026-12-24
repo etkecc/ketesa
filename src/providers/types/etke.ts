@@ -106,6 +106,34 @@ export interface CompanyDetails {
   city: string;
 }
 
+export interface ConsentEntity {
+  name: string;
+  address: string;
+  country: string;
+}
+
+export interface ConsentDocument {
+  slug: string;
+  name: string;
+  version: string;
+  url: string;
+  auto_accept_at?: string;
+  source?: string;
+  accepted: boolean;
+  accepted_at?: string;
+}
+
+export interface ConsentsResponse {
+  total: number;
+  documents: ConsentDocument[];
+}
+
+export interface ConsentAccept {
+  document: string;
+  version: string;
+  entity?: ConsentEntity;
+}
+
 export interface Component {
   id: string;
   name: string;

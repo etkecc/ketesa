@@ -144,6 +144,7 @@ light up when there's an etke.cc platform behind them to talk to:
 | Server actions | Run management commands on demand, schedule them for a specific time, or set up recurring weekly jobs. |
 | Components | Browse, add, and remove server add-ons (bridges, bots, apps) from a self-service catalogue, with the cost impact shown before you commit. |
 | Billing | View payment history and transaction details, and download invoices, without leaving the admin panel. |
+| Legal | Review and accept the legal documents for your server, including auto-accept deadlines and optional company details, from the admin panel. |
 | Support | Open support requests, track their progress, and exchange messages with etke.cc support from the same interface. |
 | White-labelling | Custom name, logo, favicon, and background, applied automatically from the platform with no extra configuration. |
 

@@ -4,6 +4,7 @@ import type { I18nProvider } from "ra-core";
 
 import BillingPage from "./components/etke.cc/BillingPage";
 import ComponentsPage from "./components/etke.cc/ComponentsPage";
+import LegalPage from "./components/etke.cc/LegalPage";
 import { useInstanceConfig } from "./components/etke.cc/InstanceConfig";
 import ServerActionsPage from "./components/etke.cc/ServerActionsPage";
 import SupportPage from "./components/etke.cc/SupportPage";
@@ -84,6 +85,7 @@ export const App = ({ i18nProvider }: { i18nProvider: I18nProvider }) => {
           )}
           {!icfg.disabled.actions && <Route path="/server_notifications" element={<ServerNotificationsPage />} />}
           {!icfg.disabled.payments && <Route path="/billing" element={<BillingPage />} />}
+          {!icfg.disabled.legal && <Route path="/legal" element={<LegalPage />} />}
           {!icfg.disabled.payments && <Route path="/components" element={<ComponentsPage />} />}
           {!icfg.disabled.support && <Route path="/support" element={<SupportPage />} />}
           {!icfg.disabled.support && <Route path="/support/:id" element={<SupportRequestPage />} />}
