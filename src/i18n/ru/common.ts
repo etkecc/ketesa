@@ -345,7 +345,6 @@ const common: Record<string, any> = {
       version: "Версия %{version}",
       auto_accept_at: "Автоматическое принятие %{date}",
       auto_accept_in: "через %{duration}",
-      auto_accept_off: "Автоматическое принятие отключено",
       auto_accept_due: "Ожидание автоматического принятия",
       refresh: "Обновить",
       accept: "Принять",

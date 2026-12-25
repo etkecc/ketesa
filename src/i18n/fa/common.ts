@@ -331,7 +331,6 @@ const common: Record<string, any> = {
       version: "نسخه %{version}",
       auto_accept_at: "پذیرش خودکار در %{date}",
       auto_accept_in: "تا %{duration} دیگر",
-      auto_accept_off: "پذیرش خودکار غیرفعال است",
       auto_accept_due: "در انتظار پذیرش خودکار",
       refresh: "به‌روزرسانی",
       accept: "پذیرفتن",

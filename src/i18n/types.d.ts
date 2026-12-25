@@ -1146,7 +1146,6 @@ export interface SynapseTranslationMessages extends TranslationMessages {
       version: string;
       auto_accept_at: string;
       auto_accept_in: string;
-      auto_accept_off: string;
       auto_accept_due: string;
       refresh: string;
       accept: string;

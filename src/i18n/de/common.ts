@@ -345,7 +345,6 @@ const common: Record<string, any> = {
       version: "Version %{version}",
       auto_accept_at: "Automatische Akzeptanz am %{date}",
       auto_accept_in: "in %{duration}",
-      auto_accept_off: "Automatische Akzeptanz ist deaktiviert",
       auto_accept_due: "Warten auf automatische Akzeptanz",
       refresh: "Aktualisieren",
       accept: "Akzeptieren",

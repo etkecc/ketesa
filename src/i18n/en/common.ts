@@ -330,7 +330,6 @@ const common = {
       version: "Version %{version}",
       auto_accept_at: "Auto-accepted on %{date}",
       auto_accept_in: "in %{duration}",
-      auto_accept_off: "Auto-acceptance is off",
       auto_accept_due: "Waiting for auto-acceptance",
       refresh: "Refresh",
       accept: "Accept",

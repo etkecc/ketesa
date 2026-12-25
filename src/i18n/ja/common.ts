@@ -330,7 +330,6 @@ const common: Record<string, any> = {
       version: "バージョン %{version}",
       auto_accept_at: "%{date} に自動同意",
       auto_accept_in: "残り %{duration}",
-      auto_accept_off: "自動同意は無効です",
       auto_accept_due: "自動同意を待っています",
       refresh: "更新",
       accept: "同意",

@@ -314,7 +314,6 @@ const common: Record<string, any> = {
       version: "版本 %{version}",
       auto_accept_at: "将于 %{date} 自动接受",
       auto_accept_in: "%{duration}后",
-      auto_accept_off: "自动接受已关闭",
       auto_accept_due: "正在等待自动接受",
       refresh: "刷新",
       accept: "接受",
